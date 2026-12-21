@@ -917,7 +917,7 @@ static SndBuf * GetBuffer(Unit * unit, uint32 bufnum)
 	if (bufnum >= world->mNumSndBufs) {
 		int localBufNum = bufnum - world->mNumSndBufs;
 		Graph *parent = unit->mParent;
-		if (localBufNum <= parent->localMaxBufNum) {
+		if (localBufNum < parent->NUM_LOCAL_SNDBUFS) {
 			buf = parent->mLocalSndBufs + localBufNum;
 		} else {
 			if (unit->mWorld->mVerbosity > -1)

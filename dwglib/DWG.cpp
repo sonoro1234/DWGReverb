@@ -195,7 +195,7 @@ static SndBuf * ConvGetBuffer(Unit * unit, uint32 bufnum, const char * ugenName,
 	if (bufnum >= world->mNumSndBufs) {
 		int localBufNum = bufnum - world->mNumSndBufs;
 		Graph *parent = unit->mParent;
-		if (localBufNum <= parent->localMaxBufNum) {
+		if (localBufNum < parent->NUM_LOCAL_SNDBUFS ) {
 			buf = parent->mLocalSndBufs + localBufNum;
 		} else {
 			if (unit->mWorld->mVerbosity > -1)
@@ -221,8 +221,8 @@ handle_failure:
 	return NULL;
 }
 
-///////////////////////////
-//Circular Buffer
+///////////////////////////////////////
+//Circular Buffer for RTAlloc instead of templated circular buffers (Only SonLPC uses it!!)
 
 CircularBufferBase::CircularBufferBase(Unit * unit,int size){
 		this->unit = unit;
@@ -282,5 +282,4 @@ CircularBufferBase::~CircularBufferBase(){
 		return this->Buffer[pAl2];
 	}
 ////////////////////////////////////////
-
 

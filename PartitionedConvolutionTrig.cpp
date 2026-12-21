@@ -27,6 +27,12 @@
 
 #include <stdio.h>
 
+#ifdef SC_API_VERSION // SC >= 3.15
+#    define NUM_LOCAL_SNDBUFS mNumLocalSndBufs
+#else // SC < 3.15
+#    define NUM_LOCAL_SNDBUFS localBufNum
+#endif
+
 static SndBuf * GetBufferN(Unit * unit, uint32 bufnum, const char * ugenName)
 {
 	//printf("GetBufferN\n");
@@ -36,7 +42,7 @@ static SndBuf * GetBufferN(Unit * unit, uint32 bufnum, const char * ugenName)
 	if (bufnum >= world->mNumSndBufs) {
 		int localBufNum = bufnum - world->mNumSndBufs;
 		Graph *parent = unit->mParent;
-		if (localBufNum <= parent->localMaxBufNum) {
+		if (localBufNum < parent->NUM_LOCAL_SNDBUFS) {
 			buf = parent->mLocalSndBufs + localBufNum;
 		} else {
 			if (unit->mWorld->mVerbosity > -1)
