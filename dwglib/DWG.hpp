@@ -1011,6 +1011,14 @@ struct ThirianT : public LTITv<N+1,N>
 			this->dirty_grdel = true;
 		}
 	}
+	void copy_coeffs(ThirianT<N> orig){
+		for(int i=0;i<N;i++){
+			this->KernelA[i] = orig.KernelA[i]; 
+			this->KernelB[i] = orig.KernelB[i]; 
+		}
+		this->D = orig.D;
+		this->KernelB[N] = 1;
+	}
 	void postD(){
 		Print("D %g (N-1) %g\n",this->D, (float)(N-1));
 	}
@@ -1220,10 +1228,11 @@ struct ThirianDispersion{
 		this->D = ValimakiDispersion(Bf,freqf,M);
 		if(this->D < (float)(1))
 				this->D = (float)(1);
-		//if(D <=1)
-			//Print("D es %g\n",D);
-		for(int i=0; i<M ;i++)
-			dispersion[i].setcoeffs(this->D);
+		
+		dispersion[0].setcoeffs(this->D);
+		for(int i=1; i<M ;i++)
+			dispersion[i].copy_coeffs(dispersion[0]);
+
 		this->freq = freqf;
 		this->B = Bf;
 
